@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafaf8">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="바쁜 의대생을 위한 4주간의 AI 빌더 프로그램. 반복 업무는 자동화하고, 필요한 도구는 직접 만듭니다. MAKE ROOM 1기 모집 오픈 예정.">
+<title>MAKE ROOM — Build systems. Reclaim time.</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="MAKE ROOM — Build systems. Reclaim time.">
+<meta property="og:description" content="바쁜 의대생을 위한 4주 AI 빌더 프로그램. 1기 모집 오픈 예정.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234569f5'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='800' font-size='16' text-anchor='middle' fill='white'%3EM.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf8;--panel:#fff;--line:#e7e9ee;--text:#17191d;--muted:#6b7280;--blue:#4569f5;--blue-d:#3155e6;--max:1120px;color-scheme:light;
+--kr:'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden;scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,var(--kr);line-height:1.65;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.mono,.eyebrow,.navlinks a,.tag,.week,.num,.principle b,.deliverable,.orbit-card b,.visual-top{font-family:'DM Mono',ui-monospace,monospace;letter-spacing:.06em}
+::selection{background:rgba(69,105,245,.18)}
+
+/* nav */
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-size:18px;font-weight:800;letter-spacing:-.05em}.logo i{color:var(--blue);font-style:normal}
+.navlinks{display:flex;align-items:center;gap:28px;color:#737985;font-size:12px}
+.navlinks a:hover{color:var(--blue)}
+.nav-cta{border:1px solid #d9deeb;padding:9px 15px;border-radius:99px;color:#303b54!important;background:#fff}
+.nav-cta:hover{background:#f0f3ff}
+
+/* hero */
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}.hero-grid{position:relative;z-index:1}.nw{white-space:nowrap}
+.hero:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;right:-80px;top:0;background:radial-gradient(circle,rgba(69,105,245,.10),rgba(69,105,245,0) 68%);pointer-events:none;z-index:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.eyebrow{font-size:11px;color:var(--blue);text-transform:uppercase}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #e2e6ef;border-radius:99px;padding:7px 12px;color:#586174;background:#fff;font-size:10px;max-width:100%}
+.dot{width:6px;height:6px;flex:none;background:var(--blue);border-radius:50%;box-shadow:0 0 0 4px rgba(69,105,245,.10)}
+h1{font-size:clamp(44px,7vw,88px);line-height:1.02;letter-spacing:-.065em;margin:24px 0 20px;font-weight:800}
+h1 span{color:var(--blue)}
+.lead{font-size:17px;color:#596170;max-width:530px;line-height:1.85;margin:0}
+.hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px;border-radius:10px;font-size:14px;font-weight:700;transition:background-color .2s,transform .2s}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 5px 16px rgba(69,105,245,.18)}
+.btn-primary:hover{background:var(--blue-d)}
+.btn-ghost{border:1px solid #dfe3eb;color:#303744;background:#fff}.btn-ghost:hover{background:#f0f3fb}
+@media(hover:hover){.btn-primary:hover{transform:translateY(-2px)}}
+.hero-note{font-size:11px;color:#858b96;margin:18px 0 0}
+.visual{min-height:380px;border:1px solid #e2e7f2;border-radius:18px;background:linear-gradient(145deg,#f0f4ff,#fff 75%);padding:24px;position:relative;overflow:hidden;box-shadow:0 18px 50px rgba(34,53,100,.07)}
+.visual>*{position:relative;z-index:1}.visual>.orb{position:absolute;z-index:0}.visual:after{content:"";position:absolute;width:280px;height:280px;border:1px solid rgba(69,105,245,.15);border-radius:50%;right:-50px;top:35px;box-shadow:0 0 0 35px rgba(69,105,245,.035),0 0 0 70px rgba(69,105,245,.02)}
+.visual-top{display:flex;justify-content:space-between;gap:10px;color:#8992a3;font-size:10px;position:relative;z-index:1}
+.visual-title{font-size:30px;font-weight:800;letter-spacing:-.05em;line-height:1.15;margin-top:46px;position:relative;z-index:1}
+.visual-title span{color:var(--blue)}
+.orbit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:30px;position:relative;z-index:1}
+.orbit-card{border:1px solid #e1e6f1;background:#fff;padding:14px;border-radius:10px}
+.orbit-card b{font-size:10px;font-weight:500;color:var(--blue)}
+.orbit-card p{font-size:13px;margin:7px 0 0;color:#626b7b;line-height:1.5}
+
+/* sections */
+.section{padding:88px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:38px}
+.section h2{font-size:clamp(30px,4vw,48px);line-height:1.15;letter-spacing:-.05em;margin:12px 0 0}
+.section-intro{max-width:420px;color:var(--muted);font-size:15px;margin:0}
+.section-intro+.section-intro{margin-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.problem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.num{font-size:11px;color:var(--blue)}
+.problem-card h3{font-size:17px;margin:20px 0 8px}
+.problem-card p{font-size:14px;color:var(--muted);margin:0}
+.statement{margin-top:24px;padding:22px 24px;border-left:2px solid var(--blue);background:linear-gradient(90deg,rgba(69,105,245,.07),transparent);font-size:17px;color:#424b5b;border-radius:0 10px 10px 0}
+
+.phases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.phase{padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.phase:after{content:attr(data-number);position:absolute;right:14px;bottom:-40px;font-size:160px;font-weight:800;letter-spacing:-.1em;line-height:1;color:rgba(69,105,245,.05);pointer-events:none}
+.week{font-size:10px;color:var(--blue)}
+.phase h3{font-size:29px;letter-spacing:-.05em;margin:16px 0 8px}
+.phase>p{font-size:14px;color:var(--muted);max-width:400px;margin:0}
+.phase ul{padding-left:18px;color:#555e6d;font-size:14px;line-height:1.95;margin:20px 0 24px}
+.deliverable{margin-top:auto;color:var(--blue);font-size:11px;position:relative}
+.demo{margin-top:14px;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.demo h3{margin:4px 0 0;font-size:17px}.demo p{margin:0;font-size:14px;color:var(--muted)}
+
+.outcomes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.outcome{display:flex;gap:16px;align-items:flex-start}
+.icon{width:42px;height:42px;border:1px solid #e0e6fb;background:#f2f5ff;border-radius:10px;display:grid;place-items:center;color:var(--blue);font-size:19px;flex:none}
+.outcome h3{margin:0 0 5px;font-size:15px}.outcome p{margin:0;color:var(--muted);font-size:14px}
+
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.principle{padding:18px 4px 0;border-top:1px solid #dfe3eb}
+.principle b{font-size:10px;font-weight:500;color:var(--blue)}
+.principle h3{font-size:15px;margin:12px 0 6px;color:#222832}
+.principle p{font-size:13.5px;color:var(--muted);margin:0}
+
+.community{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.community-card{background:linear-gradient(145deg,#f0f4ff,#fff);border-color:#e2e7f2;padding:30px}
+.big{font-variant-numeric:tabular-nums;font-size:58px;letter-spacing:-.06em;font-weight:800;line-height:1;color:var(--blue);margin-top:10px}
+.community-card p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.teams{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
+.teams span{display:flex;gap:3px;padding:7px 8px;border:1px solid #dfe4ee;border-radius:8px;background:#fff}
+.teams i{width:7px;height:7px;border-radius:50%;background:var(--blue);opacity:.75}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tag{border:1px solid #dfe4ee;border-radius:6px;padding:6px 9px;color:#667085;font-size:10px;background:#fff}
+
+.faq{max-width:780px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-size:15px;font-weight:700;color:#252a33;padding:18px 34px 18px 0;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';position:absolute;right:4px;top:15px;width:22px;text-align:center;color:var(--blue);font-size:22px;line-height:1.1;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.faq details[open]:not(.closing) summary:after{transform:rotate(135deg)}
+.faq summary{transition:color .2s}.faq summary:hover{color:var(--blue)}
+.faq .ans{overflow:hidden}
+.faq p{color:var(--muted);font-size:14px;margin:0 30px 18px 0}
+.faq a{color:var(--blue);font-weight:700}
+
+.final{padding:90px 0 100px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(69,105,245,.09),transparent 65%)}
+.final h2{font-size:clamp(36px,6vw,66px);line-height:1.08;letter-spacing:-.06em;margin:16px auto;max-width:760px}
+.final h2 span{color:var(--blue)}
+.final>.wrap>p{color:var(--muted);font-size:15px}
+.final .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.final .contact{margin:20px 0 0;font-size:14px;color:#596170}
+.final .contact a{color:var(--blue);font-weight:700;border-bottom:1px solid rgba(69,105,245,.3)}
+.final .host{margin:6px 0 0;font-size:13px;color:#737985}
+.footer{border-top:1px solid var(--line);padding:24px 0;color:#858b96;font-size:11px;display:flex;justify-content:space-between;gap:10px}
+.footer strong{color:#222832}
+
+/* mobile sticky apply bar (no blur: cheap to paint) */
+.mbar{display:none}
+
+/* motion: transform + opacity only (GPU-composited, no layout/paint on scroll) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero-grid>div:first-child>*,.visual{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-grid>div:first-child>:nth-child(2){animation-delay:.08s}.hero-grid>div:first-child>:nth-child(3){animation-delay:.16s}
+.hero-grid>div:first-child>:nth-child(4){animation-delay:.24s}.hero-grid>div:first-child>:nth-child(5){animation-delay:.3s}.visual{animation-delay:.34s}
+.orb{position:absolute;width:280px;height:280px;right:-50px;top:35px;border-radius:50%;pointer-events:none;animation:spin 14s linear infinite}
+.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;background:var(--blue)}
+.orb:before{width:10px;height:10px;left:50%;top:-5px;margin-left:-5px;box-shadow:0 0 0 5px rgba(69,105,245,.14)}
+.orb:after{width:6px;height:6px;left:50%;bottom:-3px;margin-left:-3px;opacity:.45}
+@keyframes spin{to{transform:rotate(360deg)}}
+.paused .orb,.paused .orbit-card b:before{animation-play-state:paused}
+.orbit-card b:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-right:6px;vertical-align:1px;animation:blink 2.4s ease-in-out infinite}
+.orbit-card+.orbit-card b:before{animation-delay:1.2s}
+@keyframes blink{50%{opacity:.25;transform:scale(.6)}}
+.js .phase:after{opacity:0;transform:translateY(40px);transition:opacity 1.1s ease .2s,transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.js .phase.in:after{opacity:1;transform:none}
+.js .teams i{opacity:0;transform:scale(0)}
+.js .in .teams i{animation:pop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.35s + var(--i,0)*.025s)}
+@keyframes pop{to{opacity:.75;transform:none}}
+@media(hover:hover){.card{transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,30,55,.07)}}
+
+@media(max-width:800px){
+  .hero-grid,.community{grid-template-columns:minmax(0,1fr)}
+  .hero{padding:56px 0 56px}
+  .visual{min-height:0}
+  .section{padding:64px 0}
+  .section-head{display:block}
+  .section-intro{margin-top:14px;max-width:none}
+  .principles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  .navlinks a:not(.nav-cta){display:none}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 36px)}
+  .nav{height:60px}
+  .nav-cta{padding:8px 13px}
+  .hero{padding:40px 0 48px}
+  .hero:before{width:360px;height:360px;right:-140px}
+  .hero-grid{gap:32px}
+  h1{margin:20px 0 16px;letter-spacing:-.055em}
+  .lead{font-size:16px;line-height:1.75}
+  .lead br{display:none}
+  .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .visual{padding:20px;border-radius:16px;box-shadow:0 10px 30px rgba(34,53,100,.06)}
+  .visual:after,.orb{width:200px;height:200px;right:-60px;top:20px}
+  .visual-title{font-size:24px;margin-top:30px}
+  .orbit{margin-top:22px;gap:8px}
+  .orbit-card{padding:12px}
+  .section{padding:56px 0}
+  .section h2{font-size:30px}
+  .problem,.phases,.outcomes{grid-template-columns:minmax(0,1fr)}
+  .card{padding:20px}
+  .phase{padding:22px}
+  .phase h3{font-size:26px}
+  .phase:after{font-size:120px;bottom:-30px}
+  .statement{font-size:16px;padding:18px}
+  .principles{grid-template-columns:minmax(0,1fr)}
+  .community-card{padding:24px}
+  .big{font-size:50px}
+  .final{padding:64px 0 72px}
+  .final .actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .footer{flex-direction:column;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;gap:10px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
+  .mbar.show{transform:none}
+  .mbar .t{flex:1;font-size:12px;line-height:1.35;color:#596170}.mbar .t b{display:block;color:var(--text);font-size:14px}
+  .mbar .btn{min-height:44px;padding:10px 18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap nav"><a class="logo" href="#top">MAKE ROOM<i>.</i></a><nav class="navlinks"><a href="#about">ABOUT</a><a href="#program">PROGRAM</a><a href="#community">TEAMS</a><a href="#faq">FAQ</a><a class="nav-cta" href="https://www.instagram.com/make_room2620/" target="_blank" rel="noopener">INSTAGRAM ↗</a></nav></header>
+<main id="top">
+<section class="hero wrap"><div class="hero-grid"><div>
+<div class="pill"><span class="dot"></span><span class="mono">1기 모집 오픈 예정 · 4-WEEK BUILD SPRINT</span></div>
+<h1>Build systems.<br><span>Reclaim time.</span></h1>
+<p class="lead">바쁜 일상 속 반복되는 일은 자동화하고,<br>나에게 필요한 도구는 직접 만듭니다.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="https://www.instagram.com/make_room2620/" target="_blank" rel="noopener">인스타에서 오픈 소식 받기&nbsp; ↗</a><a class="btn btn-ghost" href="#program">프로그램 살펴보기 ↘</a></div>
+<p class="hero-note mono">4 WEEKS · 2 MISSIONS · 20–30 BUILDERS</p></div>
+<div class="visual"><span class="orb" aria-hidden="true"></span><div class="visual-top"><span>MAKE ROOM / FIELD NOTES 001</span><span>2027</span></div><div class="visual-title">Less busy.<br><span>More in control.</span></div><div class="orbit"><div class="orbit-card"><b>01 / AUTOMATE</b><p>Give repetitive work a system.</p></div><div class="orbit-card"><b>02 / BUILD</b><p>Turn your ideas into tools.</p></div></div></div></div></section>
+
+<section class="section" id="about"><div class="wrap"><div class="section-head"><div class="rv"><div class="eyebrow">01 / THE WHY</div><h2>Busy doesn't always<br>mean productive.</h2></div><p class="section-intro rv">일정 확인, 자료 정리, 반복적인 메시지와 업무 관리. 중요한 일을 하기 위해 너무 많은 에너지를 반복 업무에 쓰고 있지는 않나요?</p></div>
+<div class="problem"><article class="card problem-card rv"><span class="num">01 — FRAGMENTED</span><h3>Scattered information</h3><p>여러 곳에 흩어진 일정과 공지, 자료를 매번 직접 확인해야 합니다.</p></article><article class="card problem-card rv"><span class="num">02 — REPETITIVE</span><h3>Repetitive tasks</h3><p>매번 비슷한 방식으로 정리하고 작성하고 확인하는 일이 쌓입니다.</p></article><article class="card problem-card rv"><span class="num">03 — NO ROOM</span><h3>No room to explore</h3><p>새로운 아이디어가 있어도 시작할 시간과 여유를 만들기 어렵습니다.</p></article></div>
+<div class="statement rv">MAKE ROOM은 AI를 더 많이 사용하는 법보다, AI와 도구를 활용해 <strong>내가 원하는 일상을 직접 설계하는 법</strong>을 함께 실험합니다.</div></div></section>
+
+<section class="section" id="program"><div class="wrap"><div class="section-head"><div class="rv"><div class="eyebrow">02 / THE PROGRAM</div><h2>Two missions.<br>Four weeks.</h2></div><p class="section-intro rv">정해진 정답이나 필수 도구는 없습니다. 각자의 문제에서 출발해, 자신에게 맞는 방법으로 작동하는 결과물을 만듭니다.</p></div>
+<div class="phases"><article class="card phase rv" data-number="01"><div class="week">WEEK 01–02 / AUTOMATION</div><h3>Make time.</h3><p>내 일상과 업무에서 반복되는 불편함을 발견하고, AI로 해결합니다.</p><ul><li>Personal pain point 찾기</li><li>업무 흐름과 반복 작업 분석</li><li>AI 도구로 나만의 workflow 구축</li></ul><div class="deliverable">OUTPUT — PERSONAL AUTOMATION</div></article><article class="card phase rv" data-number="02"><div class="week">WEEK 03–04 / VIBE CODING</div><h3>Make things.</h3><p>평소 만들고 싶었던 아이디어를 구체화하고, 직접 작동하는 형태로 구현합니다.</p><ul><li>아이디어 선정 및 MVP 기획</li><li>AI 코딩 도구로 프로토타이핑</li><li>테스트하고 개선하기</li></ul><div class="deliverable">OUTPUT — WORKING MVP</div></article></div>
+<div class="card demo rv"><div><div class="week">FINAL WEEK / DEMO DAY</div><h3>서로 만든 걸 보여줍니다.</h3></div><p>4주 동안 만든 자동화와 MVP를 조별로 공유합니다.</p></div></div></section>
+
+<section class="section"><div class="wrap"><div class="section-head"><div class="rv"><div class="eyebrow">03 / WHAT YOU BUILD</div><h2>Don't just learn.<br>Make something.</h2></div><p class="section-intro rv">거창한 서비스일 필요는 없습니다. 내일의 일상을 실제로 바꿔줄 작은 도구 하나면 충분합니다.</p></div>
+<div class="outcomes"><article class="card outcome rv"><div class="icon">⌘</div><div><h3>Personal Automation</h3><p>공지·일정·자료 정리, 반복적인 문서 작업을 줄이는 개인 workflow.</p></div></article><article class="card outcome rv"><div class="icon">⌁</div><div><h3>Personal MVP</h3><p>학습, 연구, 생활 속 문제를 해결하는 나만의 웹앱 또는 프로토타입.</p></div></article></div></div></section>
+
+<section class="section"><div class="wrap"><div class="section-head"><div class="rv"><div class="eyebrow">04 / HOW WE BUILD</div><h2>Small steps.<br>Real progress.</h2></div><p class="section-intro rv">바쁜 의대생의 일정에 맞춰, 부담은 낮추고 실제 시도와 공유에 집중합니다.</p></div>
+<div class="principles"><div class="principle rv"><b>01 / FLEXIBLE</b><h3>Tools are yours.</h3><p>도구를 지정하지 않습니다. 각자에게 맞는 AI와 개발 환경을 선택합니다.</p></div><div class="principle rv"><b>02 / PRACTICAL</b><h3>Start with real pain.</h3><p>가상의 과제가 아닌 내 생활에서 출발합니다.</p></div><div class="principle rv"><b>03 / TOGETHER</b><h3>Build in public.</h3><p>작은 진전과 막힌 지점을 조원들과 공유하고 서로 돕습니다.</p></div><div class="principle rv"><b>04 / LOW PRESSURE</b><h3>Progress over polish.</h3><p>완벽한 결과보다 실제로 써볼 수 있는 결과를 만듭니다.</p></div></div></div></section>
+
+<section class="section" id="community"><div class="wrap community"><div class="rv"><div class="eyebrow">05 / THE COHORT</div><h2>Small teams.<br>Real projects.</h2><p class="section-intro">MAKE ROOM은 강의를 듣는 모임이 아닙니다. <span class="nw">4–6명씩</span> 조를 이뤄 각자의 문제를 가져오고, 함께 실험하고, 서로의 결과물을 발전시킵니다.</p><p class="section-intro">운영진이 조별 진행을 함께 서포트합니다. 서로 다른 관심사와 아이디어가 모여도 좋습니다. 중요한 건 직접 만들어 보려는 마음입니다.</p></div>
+<div class="card community-card rv"><div class="eyebrow">THE FIRST COHORT</div><div class="big">20–30</div><p>builders · <span class="nw">4–6명씩</span> 조 단위 진행</p><div class="teams" aria-hidden="true"><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i></span></div><div class="meta"><span class="tag">MED STUDENTS</span><span class="tag">4 WEEKS</span><span class="tag">TEAMS OF 4–6</span><span class="tag">DEMO DAY</span></div></div></div></section>
+
+<section class="section" id="faq"><div class="wrap"><div class="section-head"><div class="rv"><div class="eyebrow">06 / FAQ</div><h2>A few things<br>to know.</h2></div></div>
+<div class="faq"><details class="rv"><summary>코딩을 전혀 몰라도 참여할 수 있나요?</summary><div class="ans"><p>물론입니다. 첫 2주는 코딩보다 일상 속 문제를 발견하고 자동화하는 데 집중합니다. 이후 프로젝트도 AI 코딩 도구를 활용해 각자의 수준에 맞게 진행합니다.</p></div></details><details class="rv"><summary>정해진 AI 도구를 반드시 사용해야 하나요?</summary><div class="ans"><p>아니요. 도구는 자유롭게 선택합니다. 자신에게 맞는 AI 서비스와 자동화 도구, 개발 환경을 직접 탐색하는 것도 프로젝트의 일부입니다.</p></div></details><details class="rv"><summary>매주 많은 시간을 투자해야 하나요?</summary><div class="ans"><p>의대생의 학업과 실습을 우선합니다. 짧은 공동 체크인과 각자의 자율 작업을 중심으로 운영하며, 구체적인 모임 일정은 참여자들과 조율합니다.</p></div></details><details class="rv"><summary>어떤 결과물을 만들어야 하나요?</summary><div class="ans"><p>첫 2주에는 실제로 사용하는 자동화 workflow 하나 이상, 다음 2주에는 작동하는 프로토타입 또는 MVP 하나를 목표로 합니다. 규모보다 실제 문제 해결이 중요합니다.</p></div></details><details class="rv"><summary>모집 인원과 진행 방식은 어떻게 되나요?</summary><div class="ans"><p>1기는 <span class="nw">20–30명</span>을 모집하며, <span class="nw">4–6명씩</span> 조를 이뤄 진행합니다. 운영진이 조별 진행을 함께 서포트합니다.</p></div></details><details class="rv"><summary>어떻게 신청하나요?</summary><div class="ans"><p>신청서는 곧 열립니다. 오픈 소식과 신청 방법은 인스타그램 <a href="https://www.instagram.com/make_room2620/" target="_blank" rel="noopener">@make_room2620</a>에서 가장 먼저 알려드려요. 궁금한 점도 DM으로 편하게 물어봐 주세요.</p></div></details></div></div></section>
+
+<section class="final" id="apply"><div class="wrap"><div class="eyebrow rv">MAKE ROOM / FIRST COHORT</div><h2 class="rv">Make room for<br><span>what matters.</span></h2><p class="rv">반복되는 일은 줄이고, 중요한 일에 더 많은 여백을.</p>
+<div class="actions rv"><a class="btn btn-primary" href="https://www.instagram.com/make_room2620/" target="_blank" rel="noopener">인스타그램 팔로우하고 소식 받기&nbsp; ↗</a></div>
+<p class="contact rv">문의 · Instagram <a href="https://www.instagram.com/make_room2620/" target="_blank" rel="noopener">@make_room2620</a></p><p class="host rv">운영 · MAKE ROOM 운영진</p></div></section>
+</main>
+<footer class="wrap footer"><span><strong>MAKE ROOM.</strong> &nbsp;Build systems. Reclaim time.</span><span class="mono">STUDENT-LED BUILDER PROGRAM · 2027</span></footer>
+<div class="mbar" id="mbar"><div class="t"><b>MAKE ROOM 1기 모집 오픈 예정</b>20–30명 · 4–6명 조 · 4주</div><a class="btn btn-primary" href="https://www.instagram.com/make_room2620/" target="_blank" rel="noopener">소식 받기 ↗</a></div>
+<script>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide=matchMedia('(min-width: 801px)').matches;
+const root=document.documentElement;
+try{
+  if(!reduce&&'IntersectionObserver' in window){
+    root.classList.add('js');
+    const step=wide?.08:.06,cap=wide?.32:.18;
+    const els=[...document.querySelectorAll('.rv')];
+    els.forEach(el=>{const i=[...el.parentElement.children].indexOf(el);el.style.setProperty('--d',Math.min(i*step,cap)+'s')});
+    document.querySelectorAll('.teams i').forEach((d,i)=>d.style.setProperty('--i',i));
+    const visual=document.querySelector('.visual');
+    const visObs=new IntersectionObserver(es=>visual.classList.toggle('paused',!es[0].isIntersecting));
+    visObs.observe(visual);
+    const big=document.querySelector('.big');
+    const countObs=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;countObs.disconnect();
+      const t0=performance.now(),dur=900;
+      const tick=t=>{const p=Math.min((t-t0)/dur,1),e=1-(1-p)**3;big.textContent=String(Math.round(20*e)).padStart(2,'0')+'–'+String(Math.round(30*e)).padStart(2,'0');if(p<1)requestAnimationFrame(tick);else big.textContent='20–30'};
+      requestAnimationFrame(tick)},{threshold:.5});
+    countObs.observe(big);
+    const revealObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');revealObs.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>revealObs.observe(el));
+  }
+
+  // FAQ: smooth open/close (height on one small box + opacity/translate on its text)
+  const ease='cubic-bezier(.2,.7,.2,1)';
+  document.querySelectorAll('.faq details').forEach(d=>{
+    const sum=d.querySelector('summary'),ans=d.querySelector('.ans'),txt=ans.firstElementChild;
+    let run=null;
+    sum.addEventListener('click',e=>{
+      if(reduce||!ans.animate)return;
+      e.preventDefault();
+      if(run){run.cancel();run=null}
+      const opening=!d.open||d.classList.contains('closing');
+      if(opening){
+        txt.getAnimations().forEach(a=>a.cancel());d.classList.remove('closing');d.open=true;d.classList.add('on');
+        const h=ans.scrollHeight;
+        run=ans.animate([{height:'0px'},{height:h+'px'}],{duration:380,easing:ease});
+        txt.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:380,easing:ease});
+        run.onfinish=()=>{run=null};
+      }else{
+        d.classList.add('closing');d.classList.remove('on');
+        const h=ans.offsetHeight;
+        run=ans.animate([{height:h+'px'},{height:'0px'}],{duration:300,easing:ease});
+        txt.animate([{opacity:1},{opacity:0}],{duration:200,easing:'ease-out',fill:'forwards'});
+        run.onfinish=()=>{d.open=false;d.classList.remove('closing');txt.getAnimations().forEach(a=>a.cancel());run=null};
+      }
+    });
+  });
+  const bar=document.getElementById('mbar');
+  if('IntersectionObserver' in window){
+    let pastHero=false,atFinal=false;
+    const set=()=>bar.classList.toggle('show',pastHero&&!atFinal);
+    const heroObs=new IntersectionObserver(es=>{pastHero=!es[0].isIntersecting;set()});
+    heroObs.observe(document.querySelector('.hero-actions'));
+    const finalObs=new IntersectionObserver(es=>{atFinal=es[0].isIntersecting;set()});
+    finalObs.observe(document.querySelector('.final .actions'));
+  }else bar.classList.add('show');
+}catch(e){root.classList.remove('js')}
+}</script>
+</body>
+</html>
